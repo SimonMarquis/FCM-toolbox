@@ -2,12 +2,12 @@ const {onCall} = require("firebase-functions/v2/https");
 const {onRequest} = require("firebase-functions/v2/https");
 const logger = require("firebase-functions/logger");
 
-const admin = require("firebase-admin");
-const {initializeApp} = require("firebase-admin/app");
+const {initializeApp, applicationDefault} = require("firebase-admin/app");
+const {getMessaging} = require("firebase-admin/messaging");
 const {HttpsError} = require("firebase-functions/v1/auth");
 
 initializeApp({
-  credential: admin.credential.applicationDefault(),
+  credential: applicationDefault(),
 });
 
 exports.ping = onRequest((request, response) => {
@@ -49,7 +49,7 @@ exports.send = onCall((request) => {
   message[to.startsWith("/topics/") ? "topic" : "token"] = to;
 
   logger.log("Sending message:", message);
-  return admin.messaging()
+  return getMessaging()
       .send(message)
       .then((data) => {
         logger.log("Success:", data);
