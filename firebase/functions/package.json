@@ -18,9 +18,10 @@
     "firebase-functions": "^7.4.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "eslint": "10.17.0",
-    "eslint-config-google": "0.14.0",
-    "firebase-functions-test": "4.0.0"
+    "firebase-functions-test": "4.0.0",
+    "globals": "17.15.0"
   },
   "private": true
 }
