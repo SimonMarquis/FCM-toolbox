@@ -10,7 +10,7 @@
     "logs": "firebase functions:log"
   },
   "engines": {
-    "node": "26"
+    "node": "24"
   },
   "main": "index.js",
   "dependencies": {
